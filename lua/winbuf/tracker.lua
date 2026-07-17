@@ -56,7 +56,7 @@ function M.add_buf_to_win(win, buf)
 	end
 	table.insert(bufs, buf)
 
-	local max = tonumber(require("winbuf").config.max_visible_buffers) or 5
+	local max = tonumber(require("winbuf").config.max_visible_buffers) or 6
 
 	while #bufs > max do
 		table.remove(bufs, 1)
