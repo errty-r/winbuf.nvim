@@ -129,19 +129,18 @@ function M.setup()
 		end,
 	})
 
-	api.nvim_create_autocmd("BufModifiedSet", {
-		group = group,
-		callback = schedule_refresh,
-	})
-
-	api.nvim_create_autocmd("DiagnosticChanged", {
-		group = group,
-		callback = function()
-			if require("winbuf").config.diagnostics then
-				schedule_refresh()
-			end
-		end,
-	})
+	if vim.fn.has("nvim-0.12") == 1 then
+		api.nvim_create_autocmd("OptionSet", {
+			pattern = "modified",
+			group = group,
+			callback = schedule_refresh,
+		})
+	else
+		api.nvim_create_autocmd("BufModifiedSet", {
+			group = group,
+			callback = schedule_refresh,
+		})
+	end
 
 	-- Pick up buffers already open when plugin loads
 	for _, win in ipairs(api.nvim_list_wins()) do
